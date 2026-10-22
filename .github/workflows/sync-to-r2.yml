@@ -1,0 +1,25 @@
+name: Sync to R2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "seasons/**"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync seasons/ to R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.MOBILE_OTA_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.MOBILE_OTA_R2_SECRET_ACCESS_KEY }}
+          AWS_EC2_METADATA_DISABLED: "true"
+          AWS_DEFAULT_REGION: auto
+        run: |
+          aws s3 sync seasons/ "s3://${{ secrets.MOBILE_OTA_R2_BUCKET }}/seasons/" \
+            --endpoint-url "${{ secrets.MOBILE_OTA_R2_ENDPOINT }}" \
+            --delete
