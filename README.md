@@ -13,9 +13,9 @@ shouldn't be world-readable.
 
 godot-explorer's seasonal Discover skin (issue [#3025](https://github.com/decentraland/godot-explorer/issues/3025))
 needs a public URL for two small assets per season — a Discover background overlay image and an
-ambient audio track — that the client reads from two mobile-bff feature flags
-(`seasonal-skin-discover-overlay-url`, `seasonal-skin-discover-audio-url`). This repo is that
-hosting: drop the files in, get a stable URL, paste it into the flag's value.
+ambient audio track. The client builds both URLs itself from a single mobile-bff feature flag,
+`seasonal-skin-key` (its value is the season key, e.g. `halloween`). This repo is that hosting:
+drop the files in, get a stable URL, point the flag at the key.
 
 ## Structure
 
@@ -44,6 +44,43 @@ past season's files in place, so an old URL stays valid if anything still points
    - `https://mobile-ota.dclregenesislabs.xyz/seasons/<season-key>/discover-overlay.png`
    - `https://mobile-ota.dclregenesislabs.xyz/seasons/<season-key>/discover-ambient.mp3`
 4. Paste those into the matching mobile-bff feature flags (mobile-hub → Feature Flags page).
+
+## Serving paths other than `seasons/`
+
+The sync workflow only triggers on pushes touching `seasons/**`, and only syncs that one folder
+(`aws s3 sync seasons/ s3://mobile-ota/seasons/`) — a file committed anywhere else in this repo
+stays in git only and is never uploaded to R2 or served on the domain, no matter what it is.
+
+To serve a new top-level path (say, `fonts/`), two edits to
+`.github/workflows/sync-to-r2.yml` are needed:
+
+1. Add the path to the trigger so a push to it actually runs the job:
+   ```yaml
+   on:
+     push:
+       branches: [main]
+       paths:
+         - "seasons/**"
+         - "fonts/**"
+   ```
+2. Add another sync step for it, same shape as the existing one:
+   ```yaml
+   - name: Sync fonts/ to R2
+     env:
+       AWS_ACCESS_KEY_ID: ${{ secrets.MOBILE_OTA_R2_ACCESS_KEY_ID }}
+       AWS_SECRET_ACCESS_KEY: ${{ secrets.MOBILE_OTA_R2_SECRET_ACCESS_KEY }}
+       AWS_EC2_METADATA_DISABLED: "true"
+       AWS_DEFAULT_REGION: auto
+     run: |
+       aws s3 sync fonts/ "s3://${{ secrets.MOBILE_OTA_R2_BUCKET }}/fonts/" \
+         --endpoint-url "${{ secrets.MOBILE_OTA_R2_ENDPOINT }}" \
+         --delete
+   ```
+
+Then `fonts/whatever.ttf` in this repo becomes
+`https://mobile-ota.dclregenesislabs.xyz/fonts/whatever.ttf` after the next push to `main`. There
+is no allowlist beyond this — if a path isn't in the workflow's `paths:` trigger and sync step, it
+isn't public; if it is, everything under it is, with no per-file content validation.
 
 ## Infra notes
 
