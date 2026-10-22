@@ -30,7 +30,7 @@ past season's files in place, so an old URL stays valid if anything still points
 ### Current seasons
 
 - **`seasons/halloween/`** — Halloween 2026 Discover reskin assets (background overlay +
-  ambient track). Files land here once design hands them off; see #3025.
+  ambient track). See #3025.
 
 ## Adding a new season's assets
 
