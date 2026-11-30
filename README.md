@@ -34,6 +34,9 @@ past season's files in place, so an old URL stays valid if anything still points
 
 - **`seasons/halloween/`** — Halloween 2026 Discover reskin assets (background overlay +
   ambient track). See #3025.
+- **`seasons/christmas/`** — Christmas 2026 Discover reskin assets (background overlay +
+  ambient track).
+
 
 ## Adding a new season's assets
 
