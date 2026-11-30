@@ -33,10 +33,6 @@ past season's files in place, so an old URL stays valid if anything still points
 ### Current seasons
 
 - **`seasons/halloween/`** — Halloween 2026 Discover reskin assets (background overlay +
-  ambient track). See #3025.
-- **`seasons/halloween-partial/`** — QA fixture, not a real season. Overlay only, no audio file,
-  for testing the half-uploaded-season path.
-- **`seasons/halloween-corrupt-audio/`** — QA fixture, not a real season. The audio file is
   random bytes, for testing the wrong-format-audio path.
 
 ## Adding a new season's assets
