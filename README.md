@@ -24,7 +24,12 @@ seasons/
   <season-key>/
     discover-overlay.png
     discover-ambient.mp3
+    discover-category-icon.png   # the season's tile in Discover's category row (264×264, transparent)
+    discover-category.json       # the tile's name per app language: {"en": …, "es": …, "pt_BR": …}
 ```
+
+The client lists the places and worlds tagged with the season key on that tile's page. Without
+the icon the tile shows its colour alone; without the JSON it is named with the season key.
 
 One folder per season (`halloween`, `winter-holidays`, ...), named to match the `season_key` used
 elsewhere (mobile-bff flags, client logs). Add new seasons as new folders — never overwrite a
@@ -40,7 +45,8 @@ past season's files in place, so an old URL stays valid if anything still points
 
 ## Adding a new season's assets
 
-1. `mkdir seasons/<season-key>` and drop the two files in with the exact names above.
+1. `mkdir seasons/<season-key>` and drop the files in with the exact names above
+   (`seasons/halloween/discover-category-icon.png` is the reference for the icon).
 2. Commit and push to `main` — the sync workflow uploads them to R2 automatically
    (`aws s3 sync seasons/ s3://mobile-ota/seasons/ --delete` against the R2 S3-compatible API).
 3. The resulting URLs:
