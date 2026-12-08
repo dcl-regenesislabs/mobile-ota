@@ -28,7 +28,7 @@ seasons/
     discover-category.json       # the tile's name per app language: {"en": …, "es": …, "pt_BR": …}
 ```
 
-The client lists the places and worlds tagged with the season key on that tile's page. Without
+The tile's page lists the places and worlds tagged `season` (the same tag the seasonal banners use). Without
 the icon the tile shows its colour alone; without the JSON it is named with the season key.
 
 One folder per season (`halloween`, `winter-holidays`, ...), named to match the `season_key` used
